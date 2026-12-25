@@ -29,23 +29,13 @@
 
 ## 4. Minh chứng kết quả kiểm thử
 
-> Thay các dòng `[Chèn ảnh ...]` bằng ảnh chụp màn hình thực tế từ Expo Go / Snack (hoặc log console) trước khi nộp.
-
 ### 4.1. Trường hợp bình thường
 
 - **Trạng thái đang tải (TC-01):** `loading === true`, `error === null`, hiển thị `ActivityIndicator` màu vàng kim `#D4AF37` cùng dòng *"Đang tải danh sách học liệu..."*. — *Minh chứng:* `[Chèn ảnh: 01-loading.png]`
-- **Tải thành công & hiển thị danh sách (TC-01):** `loading === false`, `courses.length === 100` (từ `/posts`), `FlatList` hiển thị các thẻ có mã `#id`, tiêu đề và mô tả; thanh đếm hiển thị `Hiển thị 100 / 100 mục`. — *Minh chứng:* `[Chèn ảnh: 02-success-list.png]`
-- **Tìm kiếm có kết quả (TC-02):** Nhập từ khóa hợp lệ, `filteredCourses` chỉ giữ các bản ghi khớp `title` hoặc `body`, bộ đếm cập nhật đúng số lượng khớp. — *Minh chứng:* `[Chèn ảnh: 03-search-match.png]`
-- **Không có kết quả (TC-03):** Nhập từ khóa không khớp, màn hình hiển thị *"Không có kết quả"* kèm mô tả từ khóa. — *Minh chứng:* `[Chèn ảnh: 04-search-empty.png]`
+- **Tải thành công & hiển thị danh sách (TC-01):** `loading === false`, `courses.length === 100` (từ `/posts`), `FlatList` hiển thị các thẻ có mã `#id`, tiêu đề và mô tả; thanh đếm hiển thị `Hiển thị 100 / 100 mục`. — *Minh chứng:* `<img width="335" height="609" alt="image" src="https://github.com/user-attachments/assets/9747b429-4f96-4407-9652-9c45887bef67" />`
+- **Tìm kiếm có kết quả (TC-02):** Nhập từ khóa hợp lệ, `filteredCourses` chỉ giữ các bản ghi khớp `title` hoặc `body`, bộ đếm cập nhật đúng số lượng khớp. — *Minh chứng:* `<img width="344" height="600" alt="image" src="https://github.com/user-attachments/assets/6b632648-7e78-4207-8694-c269e1413d64" />`
+- **Không có kết quả (TC-03):** Nhập từ khóa không khớp, màn hình hiển thị *"Không có kết quả"* kèm mô tả từ khóa. — *Minh chứng:* `<img width="331" height="595" alt="image" src="https://github.com/user-attachments/assets/7a8ba813-8622-4439-b6a4-74a9d24e640b" />`
 
 ### 4.2. Trường hợp lỗi & phục hồi
 
-- **Mất kết nối mạng (TC-04):** `fetch()` bị reject (`Network request failed` / `TypeError`), `coursesApi.js` chuẩn hóa thành *"Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối Internet."*; giao diện hiển thị biểu tượng cảnh báo, thông báo lỗi và nút **Tải lại / Thử lại**. — *Minh chứng:* `[Chèn ảnh: 05-network-error.png]`
-- **Lỗi HTTP / dữ liệu không hợp lệ (TC-06):** Khi `!response.ok`, app báo `Lỗi máy chủ (Mã lỗi HTTP: <status>)`; khi `!Array.isArray(data)`, app báo *"Dữ liệu trả về từ API không đúng định dạng danh sách."* — *Minh chứng:* `[Chèn ảnh: 06-http-json-error.png]`
-- **Tải lại sau khi có mạng trở lại (TC-05):** Nhấn **Tải lại / Thử lại** -> `setError(null)` và `setLoading(true)` chạy trước khi gọi API -> nút bị làm mờ (`opacity: 0.5`, `disabled={loading}`) trong lúc tải -> danh sách hiển thị lại đầy đủ. — *Minh chứng:* `[Chèn ảnh: 07-retry-recovered.png]`
-
-## 5. Checklist trước khi nộp
-
-- [ ] Đã kiểm tra đủ 3 trạng thái: đang tải, thành công, thất bại.
-- [ ] Đã xác minh nút Tải lại xóa lỗi cũ và không cho bấm liên tục khi `loading === true`.
-- [ ] Đã đính kèm đủ ảnh minh chứng cho cả luồng bình thường và luồng lỗi.
+- **Mất kết nối mạng (TC-04):** `fetch()` bị reject (`Network request failed` / `TypeError`), `coursesApi.js` chuẩn hóa thành *"Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối Internet."*; giao diện hiển thị biểu tượng cảnh báo, thông báo lỗi và nút **Tải lại / Thử lại**. — *Minh chứng:* `<img width="858" height="1908" alt="image" src="https://github.com/user-attachments/assets/61209504-b952-4fdc-af6b-49fec47554b3" />`
